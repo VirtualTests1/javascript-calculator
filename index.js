@@ -35,7 +35,8 @@ let converterMemory = {
   category: 'temperature',
   fromUnit: 'celsius',
   toUnit: 'fahrenheit',
-  inputValue: '0'
+  inputValue: '0',
+  percentageValue: 20
 }
 
 // Backspace repeat variables
@@ -576,13 +577,12 @@ function handleBaseClick(e) {
 
 // === Converter Functions ===
 function updateConverterDisplay() {
-  const { category, fromUnit, toUnit, inputValue } = converterMemory
+  const { category, fromUnit, toUnit, inputValue, percentageValue } = converterMemory
   const value = parseFloat(inputValue) || 0
 
   let result
   if (category === 'percentage') {
-    const percentage = 20
-    result = UNIT_CONVERSIONS.percentage.convert(value, fromUnit, toUnit, percentage)
+    result = UNIT_CONVERSIONS.percentage.convert(value, fromUnit, toUnit, percentageValue)
   } else {
     result = UNIT_CONVERSIONS[category].convert(value, fromUnit, toUnit)
   }
@@ -621,6 +621,16 @@ function handleConverterClick(e) {
     populateUnitSelects(category)
     converterMemory.inputValue = '0'
     converterInput.value = '0'
+    
+    const percentageSettings = document.getElementById('percentage-settings')
+    if (percentageSettings) {
+      if (category === 'percentage') {
+        percentageSettings.classList.remove('hidden')
+      } else {
+        percentageSettings.classList.add('hidden')
+      }
+    }
+    
     updateConverterDisplay()
     return
   }
@@ -695,6 +705,17 @@ function handleConverterInputChange(e) {
     e.target.value = sanitized
   }
   converterMemory.inputValue = sanitized || '0'
+  updateConverterDisplay()
+}
+
+function handlePercentageInputChange(e) {
+  const value = e.target.value
+  const sanitized = value.replace(/[^0-9.]/g, '')
+  if (sanitized !== value) {
+    e.target.value = sanitized
+  }
+  const percentage = parseFloat(sanitized) || 0
+  converterMemory.percentageValue = percentage
   updateConverterDisplay()
 }
 
@@ -951,10 +972,12 @@ function initEventListeners() {
   const fromSelect = document.getElementById('converter-from')
   const toSelect = document.getElementById('converter-to')
   const converterInput = document.getElementById('converter-input')
+  const percentageInput = document.getElementById('percentage-value')
 
   if (fromSelect) fromSelect.addEventListener('change', handleUnitChange)
   if (toSelect) toSelect.addEventListener('change', handleUnitChange)
   if (converterInput) converterInput.addEventListener('input', handleConverterInputChange)
+  if (percentageInput) percentageInput.addEventListener('input', handlePercentageInputChange)
 
   document.addEventListener('keydown', handleKeyDown)
   document.addEventListener('keyup', handleKeyUp)

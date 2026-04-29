@@ -187,8 +187,13 @@ h1 {
 }
 
 .button.scientific-mode {
-  -ms-grid-columns: (1fr)[4];
-      grid-template-columns: repeat(4, 1fr);
+  -ms-grid-columns: (1fr)[5];
+      grid-template-columns: repeat(5, 1fr);
+}
+
+.scientific.empty-btn {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .button.base-mode {
@@ -389,6 +394,59 @@ h1 {
 .category-btn.active {
   background: var(--primary-purple);
   color: white;
+}
+
+.percentage-settings {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 10px;
+  background: #fff3e0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.percentage-label {
+  font-size: 12px;
+  color: #ef6c00;
+  font-weight: 500;
+}
+
+.percentage-input-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #ffcc80;
+  padding: 2px 8px;
+}
+
+.percentage-input {
+  width: 50px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ef6c00;
+  text-align: right;
+  outline: none;
+}
+
+.percentage-symbol {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ef6c00;
+  margin-left: 2px;
 }
 
 .converter-inputs {

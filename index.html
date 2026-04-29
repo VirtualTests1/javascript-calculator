@@ -54,35 +54,42 @@
       <button class="scientific" data-type="function" data-function="cos">cos</button>
       <button class="scientific" data-type="function" data-function="tan">tan</button>
       <button class="scientific" data-type="function" data-function="clearScientific" id="clearScientific">AC</button>
+      
       <button class="scientific" data-type="function" data-function="square">x²</button>
       <button class="scientific" data-type="function" data-function="cube">x³</button>
       <button class="scientific" data-type="function" data-function="sqrt">√x</button>
       <button class="scientific" data-type="function" data-function="reciprocal">1/x</button>
+      <button class="scientific" data-type="backspace">⌫</button>
+      
       <button class="scientific" data-type="function" data-function="log">log</button>
       <button class="scientific" data-type="function" data-function="ln">ln</button>
       <button class="scientific" data-type="function" data-function="factorial">x!</button>
       <button class="scientific" data-type="function" data-function="powerOfTen">10^x</button>
       <button class="scientific" data-type="constant" data-constant="pi">π</button>
+      
       <button class="scientific" data-type="constant" data-constant="e">e</button>
       <button class="scientific" data-type="function" data-function="pow">x^y</button>
       <button class="scientific" data-type="function" data-function="mod">mod</button>
+      <button class="scientific operator" data-type="operator" data-key="divide">÷</button>
+      <button class="scientific operator" data-type="operator" data-key="multiply">×</button>
+      
       <button class="scientific" data-type="number">7</button>
       <button class="scientific" data-type="number">8</button>
       <button class="scientific" data-type="number">9</button>
-      <button class="scientific operator" data-type="operator" data-key="divide">÷</button>
-      <button class="scientific" data-type="backspace">⌫</button>
+      <button class="scientific operator" data-type="operator" data-key="substract">-</button>
+      <button class="scientific operator" data-type="operator" data-key="add">+</button>
+      
       <button class="scientific" data-type="number">4</button>
       <button class="scientific" data-type="number">5</button>
       <button class="scientific" data-type="number">6</button>
-      <button class="scientific operator" data-type="operator" data-key="multiply">×</button>
+      <button class="scientific" data-type="decimal">.</button>
+      <button class="scientific" data-type="equal">=</button>
+      
       <button class="scientific" data-type="number">1</button>
       <button class="scientific" data-type="number">2</button>
       <button class="scientific" data-type="number">3</button>
-      <button class="scientific operator" data-type="operator" data-key="substract">-</button>
       <button class="scientific" data-type="number">0</button>
-      <button class="scientific" data-type="decimal">.</button>
-      <button class="scientific" data-type="equal">=</button>
-      <button class="scientific operator" data-type="operator" data-key="add">+</button>
+      <button class="scientific empty-btn"></button>
     </div>
 
     <div class="button base-mode hidden" id="base-buttons">
@@ -116,6 +123,15 @@
         <button class="category-btn" data-category="weight">重量</button>
         <button class="category-btn" data-category="percentage">百分比</button>
       </div>
+      
+      <div class="percentage-settings hidden" id="percentage-settings">
+        <div class="percentage-label">折扣率/税率:</div>
+        <div class="percentage-input-group">
+          <input type="text" id="percentage-value" class="percentage-input" value="20">
+          <span class="percentage-symbol">%</span>
+        </div>
+      </div>
+      
       <div class="converter-inputs">
         <div class="input-group">
           <select id="converter-from" class="unit-select">
