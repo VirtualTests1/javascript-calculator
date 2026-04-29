@@ -831,6 +831,7 @@ function handleKeyDown(e) {
   if (currentMode === 'converter') {
     const converterInput = document.getElementById('converter-input')
     if (/^[0-9]$/.test(key)) {
+      e.preventDefault()
       if (converterMemory.inputValue === '0') {
         converterMemory.inputValue = key
       } else {
@@ -841,6 +842,7 @@ function handleKeyDown(e) {
       return
     }
     if (key === '.') {
+      e.preventDefault()
       if (!converterMemory.inputValue.includes('.')) {
         converterMemory.inputValue += '.'
         converterInput.value = converterMemory.inputValue
@@ -863,6 +865,74 @@ function handleKeyDown(e) {
       converterMemory.inputValue = '0'
       converterInput.value = '0'
       updateConverterDisplay()
+      return
+    }
+  }
+
+  if (currentMode === 'base') {
+    const currentBase = baseMemory.currentBase
+    const currentStr = display.textContent
+
+    if (/^[0-9]$/.test(key)) {
+      if (currentBase === 'bin' && !['0', '1'].includes(key)) {
+        return
+      }
+      e.preventDefault()
+      if (currentStr === '0') {
+        const base = currentBase === 'dec' ? 10 : currentBase === 'bin' ? 2 : 16
+        const newVal = parseInt(key, base)
+        baseMemory.value = newVal
+        display.textContent = key
+      } else {
+        const base = currentBase === 'dec' ? 10 : currentBase === 'bin' ? 2 : 16
+        const newStr = currentStr + key
+        const newVal = parseInt(newStr, base)
+        if (!isNaN(newVal)) {
+          baseMemory.value = newVal
+          display.textContent = newStr
+        }
+      }
+      return
+    }
+
+    if (/^[a-fA-F]$/.test(key)) {
+      if (currentBase !== 'hex') {
+        return
+      }
+      e.preventDefault()
+      const upperKey = key.toUpperCase()
+      if (currentStr === '0') {
+        baseMemory.value = parseInt(upperKey, 16)
+        display.textContent = upperKey
+      } else {
+        const newStr = currentStr + upperKey
+        const newVal = parseInt(newStr, 16)
+        if (!isNaN(newVal)) {
+          baseMemory.value = newVal
+          display.textContent = newStr
+        }
+      }
+      return
+    }
+
+    if (key === 'Backspace') {
+      e.preventDefault()
+      if (currentStr.length <= 1) {
+        baseMemory.value = 0
+        display.textContent = '0'
+      } else {
+        const newStr = currentStr.slice(0, -1)
+        const base = currentBase === 'dec' ? 10 : currentBase === 'bin' ? 2 : 16
+        baseMemory.value = parseInt(newStr, base)
+        display.textContent = newStr
+      }
+      return
+    }
+
+    if (key === 'Escape' || key === 'Delete') {
+      e.preventDefault()
+      baseMemory.value = 0
+      display.textContent = '0'
       return
     }
   }
