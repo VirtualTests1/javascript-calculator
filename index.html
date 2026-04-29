@@ -5,15 +5,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/index.css">
-  <title>Vanilla Javascript Calculator</title>
+  <title>Advanced Javascript Calculator</title>
 </head>
 
 <body>
   <div class="playground" id="calculator">
+    <div class="mode-switcher">
+      <button class="mode-btn active" data-mode="standard">标准</button>
+      <button class="mode-btn" data-mode="scientific">科学</button>
+      <button class="mode-btn" data-mode="base">进制</button>
+      <button class="mode-btn" data-mode="converter">换算</button>
+    </div>
+    
     <div id="display" class="display">
       <span>0</span>
     </div>
-    <div class="button">
+    
+    <div id="sub-display" class="sub-display">
+      <span></span>
+    </div>
+
+    <div class="button standard-mode" id="standard-buttons">
       <button id="clear" class="clear" data-type="clear">AC</button>
       <button id="backspace" data-type="backspace">⌫</button>
       <button id="percent" data-type="percent">%</button>
@@ -35,8 +47,110 @@
       <button id="decimal" class="number" data-type="decimal">.</button>
       <button id="equals" data-type="equal">=</button>
     </div>
+
+    <div class="button scientific-mode hidden" id="scientific-buttons">
+      <button class="scientific" data-type="function" data-function="angleMode" id="angleMode">RAD</button>
+      <button class="scientific" data-type="function" data-function="sin">sin</button>
+      <button class="scientific" data-type="function" data-function="cos">cos</button>
+      <button class="scientific" data-type="function" data-function="tan">tan</button>
+      <button class="scientific" data-type="function" data-function="clearScientific" id="clearScientific">AC</button>
+      <button class="scientific" data-type="function" data-function="square">x²</button>
+      <button class="scientific" data-type="function" data-function="cube">x³</button>
+      <button class="scientific" data-type="function" data-function="sqrt">√x</button>
+      <button class="scientific" data-type="function" data-function="reciprocal">1/x</button>
+      <button class="scientific" data-type="function" data-function="log">log</button>
+      <button class="scientific" data-type="function" data-function="ln">ln</button>
+      <button class="scientific" data-type="function" data-function="factorial">x!</button>
+      <button class="scientific" data-type="function" data-function="powerOfTen">10^x</button>
+      <button class="scientific" data-type="constant" data-constant="pi">π</button>
+      <button class="scientific" data-type="constant" data-constant="e">e</button>
+      <button class="scientific" data-type="function" data-function="pow">x^y</button>
+      <button class="scientific" data-type="function" data-function="mod">mod</button>
+      <button class="scientific" data-type="number">7</button>
+      <button class="scientific" data-type="number">8</button>
+      <button class="scientific" data-type="number">9</button>
+      <button class="scientific operator" data-type="operator" data-key="divide">÷</button>
+      <button class="scientific" data-type="backspace">⌫</button>
+      <button class="scientific" data-type="number">4</button>
+      <button class="scientific" data-type="number">5</button>
+      <button class="scientific" data-type="number">6</button>
+      <button class="scientific operator" data-type="operator" data-key="multiply">×</button>
+      <button class="scientific" data-type="number">1</button>
+      <button class="scientific" data-type="number">2</button>
+      <button class="scientific" data-type="number">3</button>
+      <button class="scientific operator" data-type="operator" data-key="substract">-</button>
+      <button class="scientific" data-type="number">0</button>
+      <button class="scientific" data-type="decimal">.</button>
+      <button class="scientific" data-type="equal">=</button>
+      <button class="scientific operator" data-type="operator" data-key="add">+</button>
+    </div>
+
+    <div class="button base-mode hidden" id="base-buttons">
+      <button class="base-btn active" data-base="dec">DEC</button>
+      <button class="base-btn" data-base="bin">BIN</button>
+      <button class="base-btn" data-base="hex">HEX</button>
+      <button class="base-clear" data-type="baseClear">AC</button>
+      <button class="hex-number" data-type="hex-number">A</button>
+      <button class="hex-number" data-type="hex-number">B</button>
+      <button class="hex-number" data-type="hex-number">C</button>
+      <button class="hex-number" data-type="hex-number">D</button>
+      <button class="hex-number" data-type="hex-number">E</button>
+      <button class="hex-number" data-type="hex-number">F</button>
+      <button class="base-backspace" data-type="baseBackspace">⌫</button>
+      <button class="base-number" data-type="base-number">7</button>
+      <button class="base-number" data-type="base-number">8</button>
+      <button class="base-number" data-type="base-number">9</button>
+      <button class="base-number" data-type="base-number">4</button>
+      <button class="base-number" data-type="base-number">5</button>
+      <button class="base-number" data-type="base-number">6</button>
+      <button class="base-number" data-type="base-number">1</button>
+      <button class="base-number" data-type="base-number">2</button>
+      <button class="base-number" data-type="base-number">3</button>
+      <button class="base-number" data-type="base-number">0</button>
+    </div>
+
+    <div class="button converter-mode hidden" id="converter-buttons">
+      <div class="converter-category">
+        <button class="category-btn active" data-category="temperature">温度</button>
+        <button class="category-btn" data-category="length">长度</button>
+        <button class="category-btn" data-category="weight">重量</button>
+        <button class="category-btn" data-category="percentage">百分比</button>
+      </div>
+      <div class="converter-inputs">
+        <div class="input-group">
+          <select id="converter-from" class="unit-select">
+            <option value="celsius">摄氏度 (°C)</option>
+          </select>
+          <input type="text" id="converter-input" class="converter-input" value="0">
+        </div>
+        <div class="converter-arrow">⇄</div>
+        <div class="input-group">
+          <select id="converter-to" class="unit-select">
+            <option value="fahrenheit">华氏度 (°F)</option>
+          </select>
+          <input type="text" id="converter-result" class="converter-input" value="32" readonly>
+        </div>
+      </div>
+      <div class="converter-keypad">
+        <button class="converter-key" data-key="7">7</button>
+        <button class="converter-key" data-key="8">8</button>
+        <button class="converter-key" data-key="9">9</button>
+        <button class="converter-key" data-key="clear">AC</button>
+        <button class="converter-key" data-key="4">4</button>
+        <button class="converter-key" data-key="5">5</button>
+        <button class="converter-key" data-key="6">6</button>
+        <button class="converter-key" data-key="backspace">⌫</button>
+        <button class="converter-key" data-key="1">1</button>
+        <button class="converter-key" data-key="2">2</button>
+        <button class="converter-key" data-key="3">3</button>
+        <button class="converter-key" data-key="swap">⇄</button>
+        <button class="converter-key" data-key="0">0</button>
+        <button class="converter-key" data-key="decimal">.</button>
+        <button class="converter-key" data-key="negate">±</button>
+      </div>
+    </div>
   </div>
-  <!-- do not edit -->
+
   <section class="social">
     <a href="https://twitter.com/kailoon" title="follow me">
       <img src="https://unpkg.com/simple-icons@3.11.0/icons/twitter.svg" alt="follow me">

@@ -5,6 +5,12 @@
   --font-size: 1.1rem;
   --heading-color: #131538;
   --font-color: #3d3d4e;
+  --primary-purple: #6d2c92;
+  --secondary-purple: #8e44ad;
+  --light-purple: #e1d5e9;
+  --orange: #feae55;
+  --dark-gray: #333;
+  --light-gray: #f0f0f0;
 }
 
 * {
@@ -79,9 +85,9 @@ h1 {
   margin-bottom: 1px;
 }
 
-/* start here */
+/* Main Calculator Container */
 .playground {
-  width: 300px;
+  width: 340px;
   -webkit-box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02), 0 5px 40px rgba(0, 0, 0, 0.02);
           box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02), 0 5px 40px rgba(0, 0, 0, 0.02);
   background-color: #fff;
@@ -89,86 +95,443 @@ h1 {
   background: -webkit-gradient(linear, left top, left bottom, from(white), to(#ecedee));
   background: linear-gradient(180deg, white 0%, #ecedee 100%);
   overflow: hidden;
+  max-height: 90vh;
 }
 
-.playground .button {
+/* Mode Switcher */
+.mode-switcher {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  background-color: var(--dark-gray);
+  padding: 8px 8px 0 8px;
+}
+
+.mode-btn {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  padding: 8px 4px;
+  border: none;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  -webkit-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.mode-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mode-btn.active {
+  color: #fff;
+  border-bottom-color: var(--primary-purple);
+  font-weight: 600;
+}
+
+/* Display */
+.display {
+  color: #fff;
+  padding: 20px 15px 10px 15px;
+  overflow: hidden;
+  text-align: right;
+  font-weight: 100;
+  font-size: 38px;
+  letter-spacing: -0.5px;
+  min-height: 60px;
+  vertical-align: center;
+  background-color: #111;
+  position: relative;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+}
+
+.display span {
+  display: block;
+  line-height: 1;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.sub-display {
+  background-color: #1a1a1a;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 5px 15px;
+  text-align: right;
+  font-size: 14px;
+  min-height: 24px;
+  overflow: hidden;
+}
+
+/* Button Grid */
+.button {
   display: -ms-grid;
   display: grid;
   -ms-grid-columns: (1fr)[4];
       grid-template-columns: repeat(4, 1fr);
-  grid-gap: 10px;
+  grid-gap: 8px;
   place-items: center;
+  padding: 10px;
 }
 
-.playground button,
-.playground div {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
+.button.scientific-mode {
+  -ms-grid-columns: (1fr)[4];
+      grid-template-columns: repeat(4, 1fr);
 }
 
-.playground .display {
-  -ms-grid-column: 1;
-  -ms-grid-column-span: 4;
-  grid-column: 1 / 5;
-  color: #fff;
-  padding: 80px 20px;
-  overflow: hidden;
-  text-align: right;
-  font-weight: 100;
-  font-size: 50px;
-  letter-spacing: -0.5px;
-  height: 100px;
-  vertical-align: center;
-  background-color: #111;
-  position: relative;
+.button.base-mode {
+  -ms-grid-columns: (1fr)[4];
+      grid-template-columns: repeat(4, 1fr);
 }
 
-.playground .display span {
-  -webkit-margin-before: auto;
-          margin-block-start: auto;
-  display: block;
-  height: 60px;
-  line-height: 1;
-  overflow: hidden;
+.button.converter-mode {
+  -ms-grid-columns: 1fr;
+      grid-template-columns: 1fr;
+  padding: 8px;
+  grid-gap: 10px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* Buttons */
 .playground button {
+  width: 100%;
+  height: 55px;
+  padding: 10px;
   border: 1px solid transparent;
   border-radius: 50%;
   outline: none;
   cursor: pointer;
   background-color: white;
-  opacity: 1;
+  opacity: 0.9;
   position: relative;
-  font-size: 13px;
-  opacity: 0.7;
+  font-size: 14px;
+  font-weight: 400;
+  -webkit-transition: all 0.15s ease;
+  transition: all 0.15s ease;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
 }
 
 .playground button:active {
-  background-color: rgba(0, 0, 0, 0.02);
+  background-color: rgba(0, 0, 0, 0.05);
+  -webkit-transform: scale(0.98);
+          transform: scale(0.98);
 }
 
-.playground #backspace {
-  font-size: 16px;
+/* Specific Button Styles */
+.playground [data-type='operator'],
+.playground .operator {
+  background: var(--light-purple);
+  color: var(--primary-purple);
+  font-size: 18px;
+  font-weight: 500;
 }
 
-.playground [data-type='operator'] {
-  background: #e1d5e9;
-  color: #6d2c92;
-}
-
-.playground #clear {
-  background: #feae55;
-  color: #fff;
-}
-
-.playground #equals {
-  background-color: #6d2c92;
+.playground [data-type='operator']:active,
+.playground .operator:active {
+  background: var(--secondary-purple);
   color: white;
 }
 
+.playground #clear,
+.playground [data-type='clear'],
+.playground [data-type='baseClear'],
+.playground [data-type='clearScientific'] {
+  background: var(--orange);
+  color: #fff;
+  font-weight: 500;
+}
+
+.playground #equals,
+.playground [data-type='equal'] {
+  background-color: var(--primary-purple);
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.playground [data-type='backspace'],
+.playground [data-type='baseBackspace'] {
+  font-size: 18px;
+  background-color: #f5f5f5;
+}
+
+.playground [data-type='function'],
+.playground .scientific[data-type='function'] {
+  background: #f0e8f5;
+  color: var(--secondary-purple);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.playground [data-type='function']:active {
+  background: var(--secondary-purple);
+  color: white;
+}
+
+.playground [data-type='constant'] {
+  background: #e8f5e9;
+  color: #2e7d32;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.playground [data-type='constant']:active {
+  background: #2e7d32;
+  color: white;
+}
+
+.playground #angleMode {
+  background: #fff3e0;
+  color: #ef6c00;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.playground #angleMode:active {
+  background: #ef6c00;
+  color: white;
+}
+
+/* Base Mode Buttons */
+.base-btn {
+  background: #e3f2fd !important;
+  color: #1565c0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+}
+
+.base-btn.active {
+  background: #1565c0 !important;
+  color: white !important;
+}
+
+.base-number,
+.hex-number {
+  font-weight: 500;
+  background-color: #fafafa;
+}
+
+.hex-number {
+  background: #fff8e1;
+  color: #f57f17;
+  font-weight: 600;
+}
+
+.hex-number:active {
+  background: #f57f17 !important;
+  color: white !important;
+}
+
+.base-btn[data-base='bin']:not(.active) {
+  background: #e8f5e9 !important;
+  color: #2e7d32 !important;
+}
+
+.base-btn[data-base='hex']:not(.active) {
+  background: #fff3e0 !important;
+  color: #ef6c00 !important;
+}
+
+/* Converter Mode */
+.converter-category {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+}
+
+.category-btn {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  padding: 8px 6px;
+  border: none;
+  background: #f0f0f0;
+  color: #666;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+  height: 36px !important;
+}
+
+.category-btn:hover {
+  background: #e0e0e0;
+}
+
+.category-btn.active {
+  background: var(--primary-purple);
+  color: white;
+}
+
+.converter-inputs {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.input-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 8px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.unit-select {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 11px;
+  background: white;
+  cursor: pointer;
+  color: #444;
+}
+
+.converter-input {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: right;
+  font-weight: 500;
+  background: white;
+}
+
+.converter-input[readonly] {
+  background: #f0f0f0;
+  color: var(--primary-purple);
+}
+
+.converter-arrow {
+  text-align: center;
+  font-size: 16px;
+  color: var(--primary-purple);
+  font-weight: bold;
+}
+
+.converter-keypad {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (1fr)[4];
+      grid-template-columns: repeat(4, 1fr);
+  grid-gap: 8px;
+}
+
+.converter-key {
+  height: 50px !important;
+  font-size: 16px !important;
+  background: #fafafa !important;
+}
+
+.converter-key[data-key='clear'] {
+  background: var(--orange) !important;
+  color: white !important;
+  font-size: 13px !important;
+}
+
+.converter-key[data-key='backspace'],
+.converter-key[data-key='swap'],
+.converter-key[data-key='negate'] {
+  background: #f5f5f5 !important;
+  font-size: 14px !important;
+}
+
+/* Disabled state for buttons */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button state for selected operators */
 .playground [data-state='selected'] {
+  background: var(--primary-purple) !important;
+  color: white !important;
   opacity: 1;
 }
-/*# sourceMappingURL=index.css.map */
+
+/* Responsive adjustments */
+@media (max-height: 700px) {
+  .playground {
+    width: 300px;
+  }
+  
+  .display {
+    font-size: 32px;
+    min-height: 50px;
+    padding: 15px 12px 8px 12px;
+  }
+  
+  .playground button {
+    height: 48px;
+    font-size: 13px;
+  }
+  
+  .button {
+    grid-gap: 6px;
+    padding: 8px;
+  }
+}
+
+/* Additional hover effects for desktop */
+@media (hover: hover) {
+  .playground button:hover {
+    opacity: 1;
+    -webkit-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .playground [data-type='operator']:hover,
+  .playground .operator:hover {
+    background: var(--secondary-purple);
+    color: white;
+  }
+  
+  .playground [data-type='function']:hover {
+    background: var(--secondary-purple);
+    color: white;
+  }
+}
